@@ -1,0 +1,40 @@
+import subprocess
+
+
+def save_text():
+    text1 = entry1.get()
+    with open("txt/shared.txt", "w", encoding="utf-8") as f:
+        f.write(text1)
+    with open("python-executer/txt/tr.txt", "w", encoding="utf-8") as f:
+        f.write(text1)
+
+    text2 = entry2.get()
+    with open("file/my.txt", "w", encoding="utf-8") as f:
+        f.write(text2)
+    subprocess.run(["cmd.exe", "/c", "index.bat"], shell=True)
+
+
+label = tk.Label(frame, text="NOFILE", fg="green", bg=frame["bg"], font=("Helvetica", 60))
+label.place(x=245, y=70)
+
+entry1 = tk.Entry(frame, width=45)
+entry1.place(x=270, y=200, width=250, height=25)
+
+entry2 = tk.Entry(frame, width=45)
+entry2.place(x=270, y=300, width=250, height=25)
+
+label = tk.Label(frame, text="target", fg="white", bg=frame["bg"], font=("Helvetica", 15))
+label.place(x=270, y=170)
+
+label = tk.Label(frame, text="my ip", fg="white", bg=frame["bg"], font=("Helvetica", 15))
+label.place(x=270, y=270)
+
+button = tk.Button(
+    frame,
+    text="Start",
+    font=("Helvetica", 15),
+    width=8,
+    height=1,
+    command=save_text   
+)
+button.place(x=345, y=400)

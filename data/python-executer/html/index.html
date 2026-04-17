@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>test</title>
+    <link rel="icon" href="icon.png">
+
+    <style>
+        body {
+            background-color: black;
+            margin: 0;
+            padding: 0;
+            color: white;
+            font-family: sans-serif;
+        }
+
+        .custom-input {
+            position: absolute;
+            left: 450px;
+            top: 100px;
+            width: 1000px;
+            height: 600px;
+            color: white;
+            background-color: black;
+            border: 1px solid white;
+            font-size: 18px;
+            line-height: 18px;
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            resize: none;
+            overflow: auto;
+            white-space: nowrap;
+        }
+
+        .custom-input:focus {
+            outline: none;
+        }
+
+        .gear-btn, .file-btn, .run-btn {
+            position: absolute;
+            top: 705px;
+            width: 50px;
+            height: 50px;
+            background-color: black;
+            color: white;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .gear-btn:hover, .file-btn:hover, .run-btn:hover {
+            background-color: #222;
+        }
+
+        .gear-btn { left: 450px; }
+        .file-btn { left: 510px; }
+        .run-btn { left: 1400px; }
+
+        .small-label {
+            position: absolute;
+            top: 705px;
+            left: 1020px;
+            color: white;
+            font-size: 22px;
+        }
+
+        .small-input {
+            position: absolute;
+            top: 705px;
+            left: 1100px;
+            width: 250px;
+            height: 40px;
+            background: black;
+            color: white;
+            border: 1px solid white;
+            font-size: 20px;
+            padding-left: 5px;
+            box-sizing: border-box;
+        }
+
+        .small-input:focus {
+            outline: none;
+        }
+
+        .popup-window, .save-window {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            width: 400px;
+            height: 250px;
+            transform: translate(-50%, -50%);
+            background-color: black;
+            border: 1px solid white;
+            border-radius: 8px;
+            display: none;
+            z-index: 1000;
+            color: white;
+            font-size: 18px;
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 8px;
+            top: 5px;
+            color: white;
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .color-label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 20px;
+        }
+
+        .color-container {
+            position: absolute;
+            top: 12px;
+            left: 90px;
+        }
+
+        .color-box {
+            width: 25px;
+            height: 25px;
+            display: inline-block;
+            margin-left: 10px;
+            cursor: pointer;
+            border: 1px solid white;
+        }
+
+        .save-title {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 20px;
+        }
+
+        .save-input {
+            position: absolute;
+            top: 70px;
+            left: 20px;
+            width: 360px;
+            height: 30px;
+            background: black;
+            color: white;
+            border: 1px solid white;
+            font-size: 18px;
+        }
+
+        .save-input:focus {
+            outline: none;
+        }
+
+        .save-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 100px;
+            height: 35px;
+            background: black;
+            color: white;
+            border: 1px solid white;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #222;
+        }
+
+        @media (max-width: 768px) {
+            .custom-input {
+                position: relative;
+                width: 95%;
+                height: 300px;
+                left: 0;
+                top: 0;
+                margin: 10px auto;
+                white-space: pre-wrap;
+            }
+
+            .button-row {
+                display: flex;
+                justify-content: center;
+                margin-top: 10px;
+            }
+
+            .gear-btn, .file-btn, .run-btn {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin: 10px 5px;
+            }
+
+            .small-label, .small-input {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin: 10px auto;
+                display: block;
+                text-align: center;
+            }
+
+            .small-input {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<textarea class="custom-input" id="inputBox"></textarea>
+
+<div class="button-row">
+    <button class="gear-btn" id="gearBtn">⚙</button>
+    <button class="file-btn" id="fileBtn">📁</button>
+    <button class="run-btn" id="runBtn">➤</button>
+</div>
+
+<div class="small-label" id="smallLabel">aaaaaa</div>
+<textarea class="small-input" id="smallInput">12345</textarea>
+
+<div class="popup-window" id="popup">
+    <button class="close-btn" id="closeBtn">×</button>
+    <div class="color-label">color:</div>
+    <div class="color-container">
+        <div class="color-box" data-color="red" style="background:red;"></div>
+        <div class="color-box" data-color="white" style="background:white;"></div>
+        <div class="color-box" data-color="lime" style="background:lime;"></div>
+        <div class="color-box" data-color="cyan" style="background:cyan;"></div>
+    </div>
+</div>
+
+<div class="save-window" id="saveWindow">
+    <button class="close-btn" id="saveClose">×</button>
+    <div class="save-title">Enter file name:</div>
+    <input type="text" id="saveName" class="save-input" value="code.py">
+    <button class="save-btn" id="saveBtn">Save</button>
+</div>
+
+<script>
+    const gearBtn = document.getElementById("gearBtn");
+    const fileBtn = document.getElementById("fileBtn");
+    const runBtn = document.getElementById("runBtn");
+    const popup = document.getElementById("popup");
+    const saveWindow = document.getElementById("saveWindow");
+    const closeBtn = document.getElementById("closeBtn");
+    const saveClose = document.getElementById("saveClose");
+    const saveBtn = document.getElementById("saveBtn");
+    const saveName = document.getElementById("saveName");
+    const inputBox = document.getElementById("inputBox");
+    const smallInput = document.getElementById("smallInput");
+    const smallLabel = document.getElementById("smallLabel");
+    const colorBoxes = document.querySelectorAll(".color-box");
+
+    gearBtn.onclick = () => popup.style.display = "block";
+    closeBtn.onclick = () => popup.style.display = "none";
+
+    fileBtn.onclick = () => saveWindow.style.display = "block";
+    saveClose.onclick = () => saveWindow.style.display = "none";
+
+    runBtn.onclick = () => {};
+
+    colorBoxes.forEach(box => {
+        box.onclick = function() {
+            const c = this.getAttribute("data-color");
+
+            inputBox.style.color = c;
+            inputBox.style.borderColor = c;
+
+            document.body.style.color = c;
+
+            popup.style.color = c;
+            popup.style.borderColor = c;
+
+            saveWindow.style.color = c;
+            saveWindow.style.borderColor = c;
+
+            smallInput.style.color = c;
+            smallInput.style.borderColor = c;
+
+            smallLabel.style.color = c;
+
+            document.querySelector(".save-title").style.color = c;
+            saveName.style.color = c;
+            saveName.style.borderColor = c;
+            saveBtn.style.color = c;
+            saveBtn.style.borderColor = c;
+        };
+    });
+
+    saveBtn.onclick = function() {
+        const text = inputBox.value;
+        const filename = saveName.value || "code.py";
+        const blob = new Blob([text], { type: "text/plain" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+        saveWindow.style.display = "none";
+    };
+</script>
+
+</body>
+</html>
